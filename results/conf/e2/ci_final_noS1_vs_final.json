@@ -1,0 +1,31 @@
+{
+ "a": "results/conf/e11/eval_test_ft42_b4.json",
+ "b": "results/conf/e2/eval_test_final_noS1_b4.json",
+ "n_clips": 931,
+ "n_boot": 1000,
+ "aligned_by": "names",
+ "bleu4": {
+  "a": 22.685058152646906,
+  "b": 22.878717789074816,
+  "delta": 0.19365963642790973,
+  "ci": [
+   -0.25851439334742093,
+   0.5608649383950033
+  ],
+  "identical_on_these_clips": false,
+  "straddles_zero": true,
+  "p_wrong_sign": 0.215
+ },
+ "rouge_l": {
+  "a": 42.92036290102882,
+  "b": 42.827155704511,
+  "delta": -0.09320719651781673,
+  "ci": [
+   -0.4675519403560912,
+   0.29367720969520505
+  ],
+  "identical_on_these_clips": false,
+  "straddles_zero": true,
+  "p_wrong_sign": 0.33
+ }
+}

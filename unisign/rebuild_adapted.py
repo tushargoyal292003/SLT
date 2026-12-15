@@ -35,11 +35,27 @@ def main():
     ap.add_argument("--last", required=True, help="the run's last.pt")
     ap.add_argument("--out", required=True)
     ap.add_argument("--verify-against", default=None, help="an adapted_full.pth to compare bit for bit")
+    ap.add_argument("--onto-full-vocab", action="store_true",
+                    help="place the run's pose weights onto a FULL-vocabulary base (no keep_ids), e.g. "
+                         "weights/openasl_pose_only_slt.pth with --mt5 weights/mt5-base, instead of the "
+                         "pruned base it trained from (E2 final_noS1). Allowed only because mT5 was frozen: "
+                         "the script refuses if the base is pruned or if last.pt holds any mT5 tensor")
     args = ap.parse_args()
 
     ck = torch.load(args.last, map_location="cpu", weights_only=False)
     run_base = os.path.basename(str(ck.get("args", {}).get("ckpt", "")))
-    if run_base and os.path.basename(args.base) not in (run_base, "openasl_pose_only_slt_" + run_base):
+    if args.onto_full_vocab:
+        base_sd = torch.load(args.base, map_location="cpu", mmap=True, weights_only=False)
+        if base_sd.get("keep_ids") is not None:
+            raise SystemExit(f"--onto-full-vocab: {args.base} is pruned (has keep_ids); give the full checkpoint")
+        del base_sd
+        vocab_keys = [k for k in ck["trainable"] if k.startswith("mt5_model.")]
+        if vocab_keys:
+            raise SystemExit(f"--onto-full-vocab: last.pt trained mT5 tensors {vocab_keys[:3]}; these are "
+                             f"tied to the pruned vocabulary and cannot move to the full one")
+        print(f"[rebuild] --onto-full-vocab: run trained from {run_base!r}, placing its pose weights on "
+              f"{os.path.basename(args.base)!r} (full vocabulary)")
+    elif run_base and os.path.basename(args.base) not in (run_base, "openasl_pose_only_slt_" + run_base):
         raise SystemExit(f"--base {os.path.basename(args.base)!r} is not the base this run trained from "
                          f"({ck['args']['ckpt']!r}). Use the matching checkpoint.")
     if not ck.get("epoch_done", True):

@@ -1,0 +1,13 @@
+{
+ "stored": "results/fr/acc/eval_n931_ft42_f24.json",
+ "cpu": "results/conf/e11/eval_test_ft42_b4.json",
+ "n": 931,
+ "n_differ": 5,
+ "differ": [
+  "Mci9oyb5V2E-00:00:05.333-00:00:11.166.mp4",
+  "9-ff2wj6Kv8-00:02:04.133-00:02:05.233.mp4",
+  "YR7BS6l_95E-00:04:35.500-00:04:39.666.mp4",
+  "A33z5b18iew-00:01:19.033-00:01:30.533.mp4",
+  "Na_-154nSE0-00:07:54.366-00:08:08.133.mp4"
+ ]
+}

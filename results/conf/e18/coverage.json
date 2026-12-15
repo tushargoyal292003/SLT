@@ -1,0 +1,120 @@
+{
+ "singles_added": 160,
+ "singles_missing_from_shipped": 16,
+ "brown_sentences": 57340,
+ "check_shipped_equals_openasl_traindev_recipe": true,
+ "lists": {
+  "openasl_traindev": {
+   "size": 26041,
+   "size_before_singles": 26025,
+   "openasl_test": {
+    "tokens": 20883,
+    "missed_tokens": 55,
+    "sentences": 976,
+    "sentences_with_miss": 46
+   },
+   "h2s_test": {
+    "tokens": 61712,
+    "missed_tokens": 595,
+    "sentences": 2349,
+    "sentences_with_miss": 393
+   },
+   "openasl_test_before_singles": {
+    "tokens": 20883,
+    "missed_tokens": 55,
+    "sentences": 976,
+    "sentences_with_miss": 46
+   },
+   "h2s_test_before_singles": {
+    "tokens": 61712,
+    "missed_tokens": 595,
+    "sentences": 2349,
+    "sentences_with_miss": 393
+   }
+  },
+  "h2s": {
+   "size": 12676,
+   "size_before_singles": 12641,
+   "openasl_test": {
+    "tokens": 20883,
+    "missed_tokens": 1386,
+    "sentences": 976,
+    "sentences_with_miss": 606
+   },
+   "h2s_test": {
+    "tokens": 61712,
+    "missed_tokens": 563,
+    "sentences": 2349,
+    "sentences_with_miss": 402
+   },
+   "openasl_test_before_singles": {
+    "tokens": 20883,
+    "missed_tokens": 1390,
+    "sentences": 976,
+    "sentences_with_miss": 606
+   },
+   "h2s_test_before_singles": {
+    "tokens": 61712,
+    "missed_tokens": 571,
+    "sentences": 2349,
+    "sentences_with_miss": 402
+   }
+  },
+  "ascii_all": {
+   "size": 116037,
+   "size_before_singles": 116037,
+   "openasl_test": {
+    "tokens": 20883,
+    "missed_tokens": 54,
+    "sentences": 976,
+    "sentences_with_miss": 45
+   },
+   "h2s_test": {
+    "tokens": 61712,
+    "missed_tokens": 87,
+    "sentences": 2349,
+    "sentences_with_miss": 23
+   },
+   "openasl_test_before_singles": {
+    "tokens": 20883,
+    "missed_tokens": 54,
+    "sentences": 976,
+    "sentences_with_miss": 45
+   },
+   "h2s_test_before_singles": {
+    "tokens": 61712,
+    "missed_tokens": 87,
+    "sentences": 2349,
+    "sentences_with_miss": 23
+   }
+  },
+  "h2s_brown": {
+   "size": 28185,
+   "size_before_singles": 28163,
+   "openasl_test": {
+    "tokens": 20883,
+    "missed_tokens": 470,
+    "sentences": 976,
+    "sentences_with_miss": 323
+   },
+   "h2s_test": {
+    "tokens": 61712,
+    "missed_tokens": 147,
+    "sentences": 2349,
+    "sentences_with_miss": 115
+   },
+   "openasl_test_before_singles": {
+    "tokens": 20883,
+    "missed_tokens": 472,
+    "sentences": 976,
+    "sentences_with_miss": 323
+   },
+   "h2s_test_before_singles": {
+    "tokens": 61712,
+    "missed_tokens": 147,
+    "sentences": 2349,
+    "sentences_with_miss": 115
+   }
+  }
+ }
+}

@@ -61,6 +61,13 @@ def main():
                     help="off: FP32 matmuls and convolutions in full FP32. The course image sets "
                          "TORCH_ALLOW_TF32_CUBLAS_OVERRIDE=1, which forces cuBLAS TF32 whatever the "
                          "flags say, so also run with that variable set to 0 (checked below)")
+    ap.add_argument("--keep-ids", default=None,
+                    help="JSON list of mT5 token ids: load the FULL checkpoint and prune its vocabulary to "
+                         "this list before scoring (E18; lists from unisign/vocab_lists.py). Refused for a "
+                         "checkpoint that is already pruned, since load_model would ignore the list")
+    ap.add_argument("--mask-parts", nargs="+", default=[], choices=["body", "left", "right", "face_all"],
+                    help="zero these parts' inputs (coordinates and confidence) on every frame, which is "
+                         "what the model sees when a part is not detected (E7: --mask-parts left right)")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
     if args.tf32 == "off":
@@ -74,7 +81,15 @@ def main():
                            "cublas_override_env": os.environ.get("TORCH_ALLOW_TF32_CUBLAS_OVERRIDE")}
 
     dtype = {"fp32": torch.float32, "fp16": torch.float16, "bf16": torch.bfloat16}[args.dtype]
-    model = load_model(args.ckpt, args.mt5, device=args.device, dtype=dtype, w8_runtime=args.w8_runtime)
+    keep_ids = None
+    if args.keep_ids:
+        with open(args.keep_ids) as fh:
+            keep_ids = sorted(int(i) for i in json.load(fh))
+        if torch.load(args.ckpt, map_location="cpu", mmap=True, weights_only=False).get("keep_ids") is not None:
+            raise SystemExit(f"[eval] --keep-ids needs a full-vocabulary checkpoint; {args.ckpt} is already pruned")
+        args.keep_ids_n = len(keep_ids)
+    model = load_model(args.ckpt, args.mt5, device=args.device, dtype=dtype, keep_ids=keep_ids,
+                       w8_runtime=args.w8_runtime)
     labels = pickle.load(gzip.open(args.labels, "rb"))
     names = list(labels)[: args.limit] if args.limit else list(labels)
     refs, preds, missing, kept = [], [], [], []
@@ -89,6 +104,8 @@ def main():
             kps, scs, _ = load_pkl(p)
             ratio = fps_ratio_for_clip(n, len(scs), args.fps, args.src_fps)
             inputs, _ = to_model_inputs(kps, scs, args.max_length, fps_ratio=ratio)
+            for part in args.mask_parts:
+                inputs[part] = torch.zeros_like(inputs[part])
             batch.append(inputs); batch_names.append(n)
         if not batch:
             continue

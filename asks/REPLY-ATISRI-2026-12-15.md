@@ -72,7 +72,7 @@ So greedy decoding on clips under 3 s costs no measurable BLEU-4 on the shipped 
 - **File:** `final_noS1_fps24_s42_full_vocab.pth`, 1,947,137,087 bytes, sha256 `9cab7ca95195dd7531a2e9c041ac13bb96d0e83011f3187ba63cb4290084cc77`. Drive upload: pending, I'll add the link here.
 - **Test BLEU-4, 931 clips, 24 fps, beam 4 (CPU):** **22.88** (ROUGE-L 42.83). The final pruned model scores 22.69 on the same CPU, so full vocabulary minus pruned is **+0.19 [−0.26, +0.56]**, not established (`results/conf/e2/ci_final_noS1_vs_final.json`). Predictions: `results/conf/e2/eval_test_final_noS1_b4.json`.
 
-## 4. E18: token lists not built from OpenASL (partial)
+## 4. E18: token lists not built from OpenASL
 
 Code: `unisign/vocab_lists.py` builds the lists and `coverage.json`. `unisign/eval_openasl.py --keep-ids` loads the full `final_noS1` checkpoint (item 3) and prunes it to a list. Everything is in `results/conf/e18/`. How2Sign labels come from Uni-Sign's `data/How2Sign/labels.{train,test}`, copied into `data/how2sign_labels/`. Their repo has no How2Sign dev split, so "How2Sign list" means How2Sign train. The general English text is the Brown corpus (57,340 sentences).
 
@@ -89,9 +89,15 @@ Every list also gets the 160 ASCII single-character pieces (with and without the
 | Full vocabulary (`final_noS1`) | 250,112 | 0 | 0 | 22.88 | +0.19 [−0.26, +0.56] |
 | OpenASL train+dev (shipped recipe) | 26,041 | 55 (46) | 595 | 22.69 | — |
 | How2Sign train | 12,676 | 1,386 (606) | 563 | 16.14 | **−6.55 [−7.66, −5.53]** |
-| How2Sign train + Brown | 28,185 | 470 (323) | 147 | 20.51 | interval pending |
-| All ASCII pieces in mT5 | 116,037 | 54 (45) | 87 | running | |
+| How2Sign train + Brown | 28,185 | 470 (323) | 147 | 20.51 | **−2.17 [−2.96, −1.60]** |
+| All ASCII pieces in mT5 | 116,037 | 54 (45) | 87 | **22.73** | +0.04 [−0.33, +0.36] |
 
-The 116k all-ASCII list still misses 54 OpenASL test tokens, because those pieces aren't ASCII. Item 4's recommendation comes when the ASCII row is done.
+The 116k all-ASCII list still misses 54 OpenASL test tokens, because those pieces aren't ASCII (curly quotes, accented letters).
 
-Not done yet: item 5 (E6, E7).
+**The list I'd ship: all ASCII pieces (116,037).** It's built from mT5's own vocabulary, with no dataset text, so the "tuned to the benchmark" objection goes away. It matches the OpenASL list on OpenASL test (+0.04 [−0.33, +0.36]), and it misses far fewer How2Sign test tokens (87 against 595), which matters for E5. Lists built from How2Sign text lose real BLEU on OpenASL (−6.55 alone, −2.17 with Brown), so a small list from another dataset is not a substitute.
+
+**The cost is size, which needs your board timing.** The embedding and LM head grow 4.5x over 26,041 rows. At FP32, the two 768-wide matrices go from about 160 MB to about 713 MB, and the decoder softmax is 4.5x wider. If that misses the real-time target, the fallback is the OpenASL list, described honestly as built from train+dev.
+
+Files: `keep_{openasl_traindev,h2s,h2s_brown,ascii_all}.json`, `coverage.json`, `eval_test_*.json` and `ci_*_vs_openasl.json`, all in `results/conf/e18/`.
+
+Not done yet: item 5. E6 is running. The E7 hands-masked run starts after it. BLEU-1 to 3 are already in every eval JSON. BLEURT isn't started; it needs a model download.

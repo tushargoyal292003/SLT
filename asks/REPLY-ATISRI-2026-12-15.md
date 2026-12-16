@@ -57,7 +57,7 @@ Every threshold passes for both beams, so the rule picks **3 s**. 3 s is the top
 | Rule | Test BLEU-4 | Sentences changed | Delta vs beam 4 [95% CI] |
 |---|---|---|---|
 | Beam 1 under 3 s, else beam 4 | **22.67** | 72 | **−0.02 [−0.10, +0.08]** |
-| Beam 2 under 3 s, else beam 4 | 22.68 | 37 | interval still computing |
+| Beam 2 under 3 s, else beam 4 | 22.68 | 37 | −0.01 [−0.06, +0.05] |
 
 So greedy decoding on clips under 3 s costs no measurable BLEU-4 on the shipped model. That matches your 0.03 estimate from the stored predictions. Beam 1 under 3 s is the setting I'd time on the board.
 

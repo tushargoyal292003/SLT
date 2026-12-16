@@ -1,0 +1,19 @@
+{
+ "a": "results/conf/e11/eval_test_ft42_b4.json",
+ "b": "results/conf/e11/eval_test_ft42_hyb_b2_lt3.json",
+ "n_clips": 931,
+ "n_boot": 1000,
+ "aligned_by": "names",
+ "bleu4": {
+  "a": 22.685058152646906,
+  "b": 22.67919379761905,
+  "delta": -0.00586435502785676,
+  "ci": [
+   -0.05554082141095886,
+   0.05098467643356299
+  ],
+  "identical_on_these_clips": false,
+  "straddles_zero": true,
+  "p_wrong_sign": 0.379
+ }
+}

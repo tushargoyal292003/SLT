@@ -1,0 +1,19 @@
+{
+ "a": "results/conf/e18/eval_test_openasl_traindev.json",
+ "b": "results/conf/e18/eval_test_h2s.json",
+ "n_clips": 931,
+ "n_boot": 1000,
+ "aligned_by": "names",
+ "bleu4": {
+  "a": 22.685058152646906,
+  "b": 16.138596924950708,
+  "delta": -6.546461227696199,
+  "ci": [
+   -7.661659748544428,
+   -5.527566683871804
+  ],
+  "identical_on_these_clips": false,
+  "straddles_zero": false,
+  "p_wrong_sign": 0.0
+ }
+}

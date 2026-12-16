@@ -26,17 +26,42 @@ All on my Mac (M4 Pro laptop, no CUDA). The two archive hashes match the `.sha25
 
 **No CUDA here.** Until I have Colab or the board, I score on the Mac CPU at FP32, batch 1. The stored `eval_n931_ft42_f24.json` ran on the board with TF32 forced on (`TORCH_ALLOW_TF32_CUBLAS_OVERRIDE=1`), so a few sentences come out differently. On a 28-clip trial, 1 of 28 differed. I run all three beams on the same device, so the paired comparisons stay clean. Item 2 has the full count.
 
-## 2. E11: beam 1, 2 and 4 on the fine-tuned model (in progress)
+## 2. E11: beam 1, 2 and 4 on the fine-tuned model
 
-All runs: Mac CPU, FP32, batch 1, 24 fps, `--max-new-tokens 64`, seed 42 fine-tuned model.
+All runs: Mac CPU, FP32, batch 1, 24 fps, `--max-new-tokens 64`, seed 42 fine-tuned model. Files are in `results/conf/e11/`.
 
-**Check first: passed.** Beam 4 on CPU differs from `results/fr/acc/eval_n931_ft42_f24.json` (board, TF32) in **5 of 931** sentences: BLEU-4 22.69 → 22.69, delta −0.01 [−0.02, +0.00]. The names are in `results/conf/e11/check_b4_vs_stored.json`. I treat that as a match and continue, with every beam run on the same CPU so the pairs stay clean.
+**Check first: passed.** Beam 4 on CPU differs from `results/fr/acc/eval_n931_ft42_f24.json` (board, TF32) in **5 of 931** sentences: BLEU-4 22.69 → 22.69, delta −0.01 [−0.02, +0.00] (`check_b4_vs_stored.json`). Every beam below ran on the same CPU, so the pairs are clean.
 
-Beams 2 and 1 on test, all three beams on dev, and the threshold sweep are still running. I'll add them here.
+**One beam for every clip:**
+
+| Beam | Dev BLEU-4 (918) | Test BLEU-4 (931) | Test delta vs beam 4 [95% CI] |
+|---|---|---|---|
+| 4 | 23.48 | 22.69 | — |
+| 2 | 22.61 | 22.15 | −0.54 [−1.04, −0.05] |
+| 1 | 21.17 | 20.72 | −1.96 [−2.55, −1.42] |
+
+**Threshold on dev** (`sweep_dev_b1.json`, `sweep_dev_b2.json`): narrow beam below the threshold, beam 4 at or above it. The rule, fixed before I saw these numbers (`unisign/hybrid_beam.py`): the largest threshold whose dev BLEU-4 is within 0.10 of all-beam-4.
+
+| Threshold | Dev clips below | Beam 1 below: dev BLEU-4 (delta) | Beam 2 below: dev BLEU-4 (delta) |
+|---|---|---|---|
+| 1.0 s | 42 | 23.50 (+0.02) | 23.51 (+0.03) |
+| 1.5 s | 104 | 23.47 (−0.00) | 23.48 (+0.01) |
+| 2.0 s | 155 | 23.45 (−0.03) | 23.52 (+0.04) |
+| 2.5 s | 212 | 23.47 (−0.01) | 23.58 (+0.10) |
+| 3.0 s | 267 | 23.44 (−0.04) | 23.60 (+0.13) |
+
+Every threshold passes for both beams, so the rule picks **3 s**. 3 s is the top of the grid you gave. A larger threshold might pass too, but I haven't tried one, because a new grid point picked after seeing these numbers would no longer be a pre-set rule. Tell me if you want the grid extended for a fresh dev run.
+
+**Test, scored once at 3 s** (210 of 931 test clips are under 3 s):
+
+| Rule | Test BLEU-4 | Sentences changed | Delta vs beam 4 [95% CI] |
+|---|---|---|---|
+| Beam 1 under 3 s, else beam 4 | **22.67** | 72 | **−0.02 [−0.10, +0.08]** |
+| Beam 2 under 3 s, else beam 4 | 22.68 | 37 | interval still computing |
+
+So greedy decoding on clips under 3 s costs no measurable BLEU-4 on the shipped model. That matches your 0.03 estimate from the stored predictions. Beam 1 under 3 s is the setting I'd time on the board.
 
 **Dev manifest:** my dev copy still has the NaN clip, so it's 918 clips with `results/pkl_dev_rtmw_fp16.manifest`. One dev clip decoded to an **empty** string at beam 4, which crashed ROUGE (`Hypothesis is empty`). `unisign/metrics.py` now scores an empty hypothesis as ROUGE-L 0, with no change when nothing is empty. BLEU was never affected.
-
-**Threshold rule**, fixed before I saw any dev numbers (`unisign/hybrid_beam.py`): the largest threshold whose dev BLEU-4 is within 0.10 of all-beam-4. It's applied to test once, with a paired interval from `unisign/bootstrap_ci.py`.
 
 ## 3. `final_noS1` checkpoint
 

@@ -1,0 +1,45 @@
+{
+ "short": "results/conf/e11/eval_dev_ft42_b1.json",
+ "long": "results/conf/e11/eval_dev_ft42_b4.json",
+ "n": 918,
+ "bleu4_all_b4": 23.475032039657812,
+ "rule": "largest threshold with delta_vs_b4 >= -0.1",
+ "picked_threshold_s": 3,
+ "rows": [
+  {
+   "threshold_s": 1,
+   "clips_below": 42,
+   "preds_changed": 12,
+   "bleu4": 23.497431272474245,
+   "delta_vs_b4": 0.022399232816432857
+  },
+  {
+   "threshold_s": 1.5,
+   "clips_below": 104,
+   "preds_changed": 26,
+   "bleu4": 23.47019619436501,
+   "delta_vs_b4": -0.004835845292802787
+  },
+  {
+   "threshold_s": 2,
+   "clips_below": 155,
+   "preds_changed": 44,
+   "bleu4": 23.446372556215817,
+   "delta_vs_b4": -0.028659483441995093
+  },
+  {
+   "threshold_s": 2.5,
+   "clips_below": 212,
+   "preds_changed": 69,
+   "bleu4": 23.467004410708405,
+   "delta_vs_b4": -0.008027628949406562
+  },
+  {
+   "threshold_s": 3,
+   "clips_below": 267,
+   "preds_changed": 92,
+   "bleu4": 23.43796776607977,
+   "delta_vs_b4": -0.03706427357804287
+  }
+ ]
+}

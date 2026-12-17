@@ -1,0 +1,19 @@
+{
+ "a": "results/conf/e6/eval_test_unadapted_src.json",
+ "b": "results/conf/e6/eval_test_ctrl_src_s42.json",
+ "n_clips": 931,
+ "n_boot": 1000,
+ "aligned_by": "names",
+ "bleu4": {
+  "a": 21.66721863006406,
+  "b": 22.642038065343137,
+  "delta": 0.9748194352790769,
+  "ci": [
+   0.16958788380165207,
+   1.5067278372963557
+  ],
+  "identical_on_these_clips": false,
+  "straddles_zero": false,
+  "p_wrong_sign": 0.005
+ }
+}

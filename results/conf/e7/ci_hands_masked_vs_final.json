@@ -1,0 +1,19 @@
+{
+ "a": "results/conf/e11/eval_test_ft42_b4.json",
+ "b": "results/conf/e7/eval_test_ft42_b4_hands_masked.json",
+ "n_clips": 931,
+ "n_boot": 1000,
+ "aligned_by": "names",
+ "bleu4": {
+  "a": 22.685058152646906,
+  "b": 0.67752702551125,
+  "delta": -22.007531127135657,
+  "ci": [
+   -23.60206410134626,
+   -20.531464721421873
+  ],
+  "identical_on_these_clips": false,
+  "straddles_zero": false,
+  "p_wrong_sign": 0.0
+ }
+}

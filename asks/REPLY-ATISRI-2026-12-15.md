@@ -100,4 +100,39 @@ The 116k all-ASCII list still misses 54 OpenASL test tokens, because those piece
 
 Files: `keep_{openasl_traindev,h2s,h2s_brown,ascii_all}.json`, `coverage.json`, `eval_test_*.json` and `ci_*_vs_openasl.json`, all in `results/conf/e18/`.
 
-Not done yet: item 5. E6 is running. The E7 hands-masked run starts after it. BLEU-1 to 3 are already in every eval JSON. BLEURT isn't started; it needs a model download.
+## 5. E6 and E7
+
+### E6: source-rate control on test
+
+`weights/block6/ctrl_src_s42/last.pt`, rebuilt onto the pruned train+dev base with the standard `rebuild_adapted` path and scored on the 931 test clips at **source rate** (no `--fps`), beam 4, CPU. To pair it, I scored the un-adapted pruned model the same way.
+
+| Model, source rate | Test BLEU-4 | ROUGE-L |
+|---|---|---|
+| Un-adapted (`openasl_pose_only_slt_pruned_traindev.pth`) | 21.67 | 41.83 |
+| Fine-tuned at source rate (`ctrl_src_s42`) | **22.64** | 42.80 |
+| Delta [95% CI] | **+0.97 [+0.17, +1.51]** | |
+
+The 24 fps seed 42 model gained +0.96 over un-adapted at 24 fps (block 6 README, §L36). Fine-tuning at source rate gains the same, so **the gain comes from fine-tuning itself, not from 24 fps**. That settles the paper fix: drop the "24 fps and vocabulary" explanation. The control used the same pruned vocabulary, so this result says nothing about vocabulary. Files are in `results/conf/e6/`.
+
+### E7: more metrics
+
+**BLEU-1 to 4 on the 931 test clips** (24 fps unless marked, beam 4, CPU):
+
+| Row | BLEU-1 | BLEU-2 | BLEU-3 | BLEU-4 | ROUGE-L |
+|---|---|---|---|---|---|
+| Final (seed 42, 24 fps, pruned) | 48.84 | 35.91 | 28.14 | 22.69 | 42.92 |
+| Final, beam 1 under 3 s | 48.84 | 35.90 | 28.12 | 22.67 | — |
+| `final_noS1` (full vocabulary) | 49.16 | 36.19 | 28.39 | 22.88 | 42.83 |
+| Un-adapted, source rate | 48.11 | 34.81 | 27.01 | 21.67 | 41.83 |
+| Fine-tuned at source rate (E6) | 49.20 | 36.01 | 28.11 | 22.64 | 42.80 |
+| **Final, both hands masked** | 13.58 | 3.31 | 1.38 | **0.68** | 7.90 |
+
+**Hands masked:** I zeroed the `left` and `right` part inputs (coordinates and confidence) on every frame, using the new `--mask-parts left right` in `eval_openasl.py`. That is what the model sees when the hands aren't detected. Body, including the wrists, and face are unchanged. BLEU-4 drops **−22.01 [−23.60, −20.53]**, and the outputs become fluent but unrelated sentences. The translator relies almost entirely on hand keypoints, which supports spending pose-model effort on hand accuracy. Files are in `results/conf/e7/`.
+
+**BLEURT: not done.** It needs the BLEURT-20 checkpoint (about 2 GB) and a PyTorch port, and it would run slowly on this Mac's CPU. I can do it on Colab once I have GPU time, if you still want it.
+
+## Still open from my side
+
+- The Drive upload of `final_noS1` (item 3).
+- The `lpcv-04` login check (item 1).
+- BLEURT (E7).

@@ -15,9 +15,9 @@ Updated 2026-12-15. The E-numbers are used in commits, asks and replies. Numbers
 
 | Task | Atisri | Tushar | Needs |
 |---|---|---|---|
-| **E11** Narrower beam on short sentences | Score the fine-tuned model at beam 1, 2 and 4 on dev and test. Pick the length threshold on dev | Add the option to `unisign/e2e_translate.py`. Time it recorded and live | Nothing |
-| **E18** Token list not built from the test dataset | Build the lists, measure coverage, score BLEU-4 for each | Time one board run per list | Nothing |
-| **E2** Strong baseline, one stage removed at a time | Build the checkpoint for `final_noS1`: full vocabulary plus the seed 42 pose weights | Add and run the five rows below | `final_noS1` needs the checkpoint |
+| **E11** Narrower beam on short sentences | Score the fine-tuned model at beam 1, 2 and 4 on dev and test. Pick the length threshold on dev. **Done `5352d57`: 3 s, beam 1 below it, −0.02 [−0.10, +0.08] on test** | Add the option to `unisign/e2e_translate.py`. Time it recorded and live | Nothing |
+| **E18** Token list not built from the test dataset | Build the lists, measure coverage, score BLEU-4 for each. **Done `3965a46`: all-ASCII list, 22.73 vs 22.69** | Time one board run per list | Nothing |
+| **E2** Strong baseline, one stage removed at a time | Build the checkpoint for `final_noS1`: full vocabulary plus the seed 42 pose weights. **Done `cbfc5b0` (file on Drive pending)** | Add and run the five rows below | `final_noS1` needs the checkpoint |
 | **E12** Which stages matter live | - | Add and run the four rows below | Nothing |
 | **E3** Clocks, without root | - | Log GPU and CPU clocks per stage. Sweep idle gaps of 0 to 20 ms between pose inferences | Nothing |
 | **E4** Time all 931 clips | Clip-level intervals and the analysis script | Run each clip once in random order: baseline, final, final live | Frozen settings |
@@ -54,8 +54,8 @@ Updated 2026-12-15. The E-numbers are used in commits, asks and replies. Numbers
 
 | Task | Atisri | Tushar |
 |---|---|---|
-| **E6** Why fine-tuning helps | Score the source-rate control on test. Fine-tune the unpruned model with the same recipe | - |
-| **E7** More accuracy metrics | BLEU-1 to 3, BLEURT, and a test with the hand keypoints masked | - |
+| **E6** Why fine-tuning helps | Score the source-rate control on test (**done `9a911a8`: +0.97 [+0.17, +1.51]**). Fine-tune the unpruned model with the same recipe | - |
+| **E7** More accuracy metrics | BLEU-1 to 3, BLEURT, and a test with the hand keypoints masked. **BLEU-1 to 3 and masked done `9a911a8`; BLEURT open** | - |
 | **E14** Input path | - | Time serial and prefetch with frames already in memory, and with normalization inside the engine |
 | **E19** CSL-Daily, translator only | Chinese token list, accuracy on the authors' keypoints | Time the translator from stored keypoints. Request the video |
 
